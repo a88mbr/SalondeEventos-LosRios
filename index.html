@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salón de Eventos Los Ríos</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+  <header class="hero">
+    <div class="container">
+      <span class="badge">Renta de Salón de Eventos</span>
+      <h1>Arma tu evento sin complicaciones</h1>
+      <p class="subtitle">Cotiza al instante la renta del salón y el mobiliario con nuestros proveedores aliados.</p>
+      <div class="price-pill">
+        <span>Renta base del salón:</span>
+        <strong>$3,500.00 MXN</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="section">
+      <h2>¿Qué incluye la renta del salón?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="icon">👥</div>
+          <h3>Capacidad</h3>
+          <p><strong>100 personas</strong> (máximo 120 aún con área de pista para bailar).</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">⏳</div>
+          <h3>8 Horas de servicio</h3>
+          <p>Puede extenderse dependiendo del ambiente y estado de los invitados (consumo de alcohol).</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🚻</div>
+          <h3>2 Sanitarios</h3>
+          <p>Sin problema de agua. Incluye papel higiénico, jabón y toallas para secar manos.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🔥</div>
+          <h3>Parrilla y Hielera</h3>
+          <p>Parrilla de 2 quemadores con gas (solo para calentar) y hielera grande de 150 litros.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🚗</div>
+          <h3>Estacionamiento</h3>
+          <p>Espacio con facilidad para estacionarse sin problema.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🔑</div>
+          <h3>Acceso anticipado</h3>
+          <p>Según agenda, puedes ingresar un día antes para dejar mobiliario o arreglar el lugar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section calculator-section" id="cotizador">
+      <div class="section-header">
+        <h2>Cotiza tu Mobiliario</h2>
+        <p>El mobiliario no lo provee directamente el salón, pero lo gestionamos al <strong>precio público del proveedor</strong> para que no tengas que ir a recibirlo ni entregarlo.</p>
+      </div>
+
+
+      <div class="provider-selector">
+        <p class="step-label">1. Elige el negocio de mobiliario:</p>
+        <div class="provider-buttons">
+          <button type="button" class="provider-btn active" data-provider="mateo" onclick="selectProvider('mateo')">
+            <span class="provider-name">Mobiliario MATEO</span>
+            <span class="provider-tag">Catálogo completo</span>
+          </button>
+          <button type="button" class="provider-btn" data-provider="orion" onclick="selectProvider('orion')">
+            <span class="provider-name">Alquileres ORIÓN</span>
+            <span class="provider-tag">Catálogo completo</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <input
+          type="text"
+          id="search-input"
+          class="search-box"
+          placeholder="Buscar por nombre o código (ej. silla, mantel, loza, 6x4, SL-NC01)..."
+          oninput="renderItems()"
+        />
+        <div class="category-pills" id="category-pills"></div>
+      </div>
+
+      
+      <div class="calculator-layout">
+        <div class="items-list" id="items-container"></div>
+
+        
+        <aside class="summary-card">
+          <h3>Resumen de tu Cotización</h3>
+          <p class="provider-indicator">Proveedor seleccionado: <strong id="selected-provider-label">MATEO</strong></p>
+
+          <div class="summary-row">
+            <span>Renta del Salón</span>
+            <span>$3,500.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Mobiliario (<span id="total-items-count">0</span> pzas)</span>
+            <span id="furniture-subtotal">$0.00</span>
+          </div>
+          <div id="selected-items-list" class="selected-items-list"></div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-row total-row">
+            <span>Total Estimado</span>
+            <span id="grand-total">$3,500.00</span>
+          </div>
+
+          <div class="deposit-box">
+            <p><strong>Apartado con 50%:</strong> <span id="deposit-total">$1,750.00</span></p>
+            <small>Liquidas el resto un día antes del evento vía transferencia.</small>
+          </div>
+
+          <!-- SELECTOR DE COLOR DE CUBREMANTEL -->
+          <div class="color-picker-box">
+            <label for="color-select">
+  Color de preferencia (opcional):
+  <span id="color-provider-hint"></span>
+</label>
+            <select id="color-select" onchange="updateSummary()">
+              <option value="Sin especificar">Elegir color...</option>
+              <option value="Negro">Negro</option>
+              <option value="Blanco">Blanco</option>
+              <option value="Rojo">Rojo</option>
+              <option value="Coral">Coral</option>
+              <option value="Verde limón">Verde limón</option>
+              <option value="Verde">Verde</option>
+              <option value="Azul rey">Azul rey</option>
+              <option value="Azul cielo">Azul cielo</option>
+              <option value="Turquesa">Turquesa</option>
+              <option value="Rosa pastel">Rosa pastel</option>
+              <option value="Fucsia">Fucsia</option>
+              <option value="Naranja">Naranja</option>
+              <option value="Amarillo">Amarillo</option>
+              <option value="Dorado">Dorado</option>
+              <option value="Morado">Morado</option>
+              <option value="Lila">Lila</option>
+              <option value="Vino">Vino</option>
+            </select>
+          </div>
+
+          <div class="invoice-toggle">
+            <label>
+              <input type="checkbox" id="needs-invoice" onchange="updateSummary()">
+              Requiero factura (+ impuestos)
+            </label>
+          </div>
+
+          <button type="button" class="btn-reset" onclick="resetQuantities()">Limpiar cantidades</button>
+          <button type="button" class="btn-whatsapp" onclick="sendQuoteToWhatsApp()">
+            Enviar cotización por WhatsApp
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    
+    <section class="section info-grid">
+      <div class="info-box">
+        <h3>📅 Visitas sin compromiso</h3>
+        <p>Puedes conocer el salón de <strong>lunes a viernes de 15:30 hrs a 18:30 hrs</strong>.</p>
+      </div>
+
+      <div class="info-box">
+        <h3>💳 Proceso de Apartado</h3>
+        <ul>
+          <li><strong>Salón:</strong> Se aparta con el 50% ($1,750.00) y el resto se liquida un día antes vía transferencia.</li>
+          <li><strong>Mobiliario:</strong> Puedes apartar primero el salón y ver el mobiliario después; para garantizar las piezas se requiere el 50% del total del mobiliario.</li>
+        </ul>
+      </div>
+
+      <div class="info-box" id="invoice-requirements">
+        <h3>🧾 Datos en caso de Factura</h3>
+        <p>Se suman los impuestos correspondientes al costo y necesitarás enviar:</p>
+        <ul>
+          <li>Copia de RFC e INE</li>
+          <li>Número de teléfono</li>
+          <li>Correo electrónico</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Cotizador informativo • Precios sujetos a disponibilidad de fecha.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
